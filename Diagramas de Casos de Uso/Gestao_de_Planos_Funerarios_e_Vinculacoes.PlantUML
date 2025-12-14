@@ -1,0 +1,27 @@
+@startuml
+left to right direction
+
+actor "Funcionário da Funerária" as Funcionario
+
+rectangle "Gestão de Planos Funerários" {
+usecase "Cadastrar Plano Funerário" as UC1
+usecase "Atualizar Plano Funerário" as UC2
+usecase "Definir Tipo de Plano" as UC3
+usecase "Definir Tipo de Renovação" as UC4
+}
+
+rectangle "Vinculação de Planos" {
+usecase "Vincular Plano ao Cliente" as UC5
+usecase "Encerrar Plano do Cliente" as UC6
+usecase "Vincular Plano ao Dependente" as UC7
+}
+
+Funcionario --> UC1
+Funcionario --> UC2
+Funcionario --> UC3
+Funcionario --> UC4
+Funcionario --> UC5
+Funcionario --> UC6
+Funcionario --> UC7
+
+@enduml

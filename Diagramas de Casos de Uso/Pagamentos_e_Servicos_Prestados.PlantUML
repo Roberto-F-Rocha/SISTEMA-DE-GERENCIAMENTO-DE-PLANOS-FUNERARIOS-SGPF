@@ -1,0 +1,25 @@
+@startuml
+left to right direction
+
+actor "Funcionário da Funerária" as Funcionario
+
+rectangle "Gestão de Pagamentos" {
+usecase "Registrar Pagamento" as UC1
+usecase "Consultar Pagamentos" as UC2
+usecase "Alterar Status do Pagamento" as UC3
+}
+
+rectangle "Gestão de Serviços Prestados" {
+usecase "Registrar Serviço Prestado" as UC4
+usecase "Atualizar Serviço Prestado" as UC5
+usecase "Consultar Serviços Prestados" as UC6
+}
+
+Funcionario --> UC1
+Funcionario --> UC2
+Funcionario --> UC3
+Funcionario --> UC4
+Funcionario --> UC5
+Funcionario --> UC6
+
+@enduml

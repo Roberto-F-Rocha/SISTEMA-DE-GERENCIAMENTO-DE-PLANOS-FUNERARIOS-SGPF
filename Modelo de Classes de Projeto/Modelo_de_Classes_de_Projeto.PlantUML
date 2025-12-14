@@ -1,0 +1,148 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+' =========================
+' USUÁRIO / FUNCIONÁRIO
+' =========================
+class FuncionarioFuneraria {
++first_name: CharField
++last_name: CharField
++cpf: CharField
++data_nascimento: DateField
++telefone: CharField
+}
+
+class Group
+class Permission
+
+FuncionarioFuneraria -- "*" Group : groups
+FuncionarioFuneraria -- "*" Permission : user_permissions
+
+' =========================
+' STATUS
+' =========================
+class FunerariaStatus {
++status: CharField
++descricao: TextField
++categoria: CharField
+}
+
+class DependenteStatus {
++status: CharField
++descricao: TextField
+}
+
+' =========================
+' TIPOS
+' =========================
+class FunerariaTipos {
++descricao: CharField
++categoria: CharField
++valor: DecimalField
++duracao_em_dias: IntegerField
+}
+
+' =========================
+' PLANO
+' =========================
+class PlanoFuneraria {
++valor_mensal: DecimalField
++cobertura: TextField
++data_fim: DateField
++created_at: DateTimeField
++updated_at: DateTimeField
+}
+
+PlanoFuneraria --> FunerariaTipos : tipo_plano
+PlanoFuneraria --> FunerariaTipos : tipo_renovacao
+PlanoFuneraria --> FunerariaStatus : plano_status
+PlanoFuneraria --> FuncionarioFuneraria : funcionario_criacao
+PlanoFuneraria --> FuncionarioFuneraria : funcionario_atualizacao
+
+' =========================
+' CLIENTE
+' =========================
+class ClienteFuneraria {
++nome: CharField
++cpf: CharField
++data_nascimento: DateField
++telefone: CharField
++endereco: TextField
++email: EmailField
++created_at: DateTimeField
++updated_at: DateTimeField
+}
+
+ClienteFuneraria --> FunerariaStatus : cliente_status
+ClienteFuneraria --> FuncionarioFuneraria : funcionario_cadastro
+ClienteFuneraria --> FuncionarioFuneraria : funcionario_atualizacao
+
+' =========================
+' DEPENDENTE
+' =========================
+class DependenteFuneraria {
++nome: CharField
++cpf: CharField
++data_nascimento: DateField
++genero: CharField
++telefone: CharField
++endereco: TextField
++created_at: DateTimeField
++updated_at: DateTimeField
+}
+
+DependenteFuneraria --> ClienteFuneraria : cliente
+DependenteFuneraria --> DependenteStatus : dependente_status
+DependenteFuneraria --> FuncionarioFuneraria : funcionario_criacao
+DependenteFuneraria --> FuncionarioFuneraria : funcionario_atualizacao
+
+' =========================
+' PAGAMENTO
+' =========================
+class PagamentoFuneraria {
++valor_pago: DecimalField
++data_hora_pagto: DateTimeField
++created_at: DateTimeField
+}
+
+PagamentoFuneraria --> FunerariaStatus : status_pagamento
+PagamentoFuneraria --> PlanoFuneraria : plano_funeraria
+
+' =========================
+' SERVIÇO
+' =========================
+class ServicoPrestadoFuneraria {
++data_hora_servico: DateTimeField
++observacoes: TextField
++created_at: DateTimeField
++updated_at: DateTimeField
+}
+
+ServicoPrestadoFuneraria --> ClienteFuneraria : cliente
+ServicoPrestadoFuneraria --> PlanoFuneraria : plano
+ServicoPrestadoFuneraria --> FunerariaTipos : tipo
+ServicoPrestadoFuneraria --> FuncionarioFuneraria : funcionario_criacao
+ServicoPrestadoFuneraria --> FuncionarioFuneraria : funcionario_atualizacao
+
+' =========================
+' ASSOCIAÇÕES CLIENTE ↔ PLANO
+' =========================
+class ClientePlano {
++data_inicio: DateField
++data_fim: DateField
++ativo: BooleanField
+}
+
+ClientePlano --> ClienteFuneraria : cliente
+ClientePlano --> PlanoFuneraria : plano
+
+class ClienteDependentePlano {
++data_inicio: DateField
++data_fim: DateField
++ativo: BooleanField
+}
+
+ClienteDependentePlano --> DependenteFuneraria : dependente
+ClienteDependentePlano --> PlanoFuneraria : plano
+
+@enduml

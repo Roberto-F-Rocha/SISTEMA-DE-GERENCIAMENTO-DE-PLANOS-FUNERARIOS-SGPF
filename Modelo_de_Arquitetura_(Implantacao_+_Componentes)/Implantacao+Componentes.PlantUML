@@ -1,0 +1,65 @@
+@startuml
+title Sistema de Gerenciamento de Planos Funerários (SGPF)\nArquitetura Unificada: Implantação + Componentes
+
+' =========================
+' Usuário
+' =========================
+node "Usuário" {
+component "Navegador Web\n(Chrome / Firefox / Edge)"
+}
+
+' =========================
+' Servidor de Aplicação
+' =========================
+node "Servidor de Aplicação" {
+
+component "Servidor Web\n(Gunicorn / Django Server)" as WEB
+
+package "Aplicação Django - SGPF" {
+
+    package "Autenticação e Controle de Acesso" {
+    component "FuncionarioFuneraria"
+    component "Grupos e Permissões"
+    }
+
+    package "Gestão de Clientes" {
+    component "ClienteFuneraria"
+    component "DependenteFuneraria"
+    component "DependenteStatus"
+    }
+
+    package "Gestão de Planos Funerários" {
+    component "PlanoFuneraria"
+    component "ClientePlano"
+    component "ClienteDependentePlano"
+    component "FunerariaTipos"
+    component "FunerariaStatus"
+    }
+
+    package "Financeiro" {
+    component "PagamentoFuneraria"
+    component "FormaPagamento"
+    }
+
+    package "Serviços Prestados" {
+    component "ServicoPrestadoFuneraria"
+    }
+}
+}
+
+' =========================
+' Banco de Dados
+' =========================
+node "Servidor de Banco de Dados" {
+database "PostgreSQL\nBanco SGPF"
+}
+
+' =========================
+' Conexões
+' =========================
+"Navegador Web\n(Chrome / Firefox / Edge)" --> WEB : HTTP / HTTPS
+WEB --> "Aplicação Django - SGPF"
+
+"Aplicação Django - SGPF" --> "PostgreSQL\nBanco SGPF" : ORM / SQL
+
+@enduml

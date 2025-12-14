@@ -1,0 +1,47 @@
+@startuml
+title Cadastro de Cliente com Plano Funerário
+
+start
+
+:Funcionário inicia cadastro do cliente;
+
+:Preencher dados do cliente;
+if (CPF válido?) then (Sim)
+if (Data de nascimento válida?) then (Sim)
+    :Salvar ClienteFuneraria;
+else (Não)
+    :Exibir erro de data de nascimento;
+    stop
+endif
+else (Não)
+:Exibir erro de CPF inválido;
+stop
+endif
+
+:Selecionar status do cliente;
+:Selecionar plano funerário;
+
+:Definir data de início do plano;
+if (Plano possui tipo de renovação?) then (Sim)
+:Calcular data_fim automaticamente;
+else (Não)
+:Informar data_fim manualmente;
+endif
+
+:Salvar ClientePlano;
+
+if (Cliente possui dependentes?) then (Sim)
+:Cadastrar dependente;
+if (CPF do dependente válido?) then (Sim)
+    :Definir status do dependente;
+    :Associar dependente ao plano;
+    :Salvar ClienteDependentePlano;
+else (Não)
+    :Exibir erro de CPF do dependente;
+endif
+endif
+
+:Confirmar cadastro completo;
+
+stop
+@enduml
