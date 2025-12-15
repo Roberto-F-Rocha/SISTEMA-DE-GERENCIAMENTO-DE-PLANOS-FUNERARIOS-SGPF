@@ -1,0 +1,31 @@
+@startuml
+title Registro de Pagamento e Serviço Prestado
+
+start
+
+:Funcionário acessa plano do cliente;
+
+if (Plano ativo?) then (Sim)
+:Registrar pagamento;
+:Selecionar status de pagamento;
+:Informar valor pago;
+:Definir data/hora do pagamento;
+
+:Salvar PagamentoFuneraria;
+
+if (Pagamento confirmado?) then (Sim)
+    :Registrar serviço prestado;
+    :Selecionar tipo de serviço;
+    :Informar data/hora do serviço;
+    :Adicionar observações (opcional);
+    :Salvar ServicoPrestadoFuneraria;
+else (Não)
+    :Encerrar processo sem serviço;
+endif
+
+else (Não)
+:Exibir mensagem "Plano inativo";
+endif
+
+stop
+@enduml
